@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 
 <?php
+	require_once __DIR__ . '/config.php';
 	$uri = rtrim($_SERVER['REQUEST_URI'], '/');
 	$recruit = "/recruit";
 	$about = "/recruit/about";
@@ -116,7 +117,7 @@
         <li><a href="/recruit/people">人を知る</a></li>
         <li><a href="/recruit/jobposting">募集要項</a></li>
       </ul>
-      <p class="btn fontEn fontYe"><a href="/recruit/entry">ENTRY</a></p>
+      <p class="btn fontEn fontYe"><a href="<?php echo ENTRY_URL; ?>">ENTRY</a></p>
     </nav>
   </div>
 </header>
@@ -133,7 +134,7 @@
       <li><a href="/recruit/workstyle">働き方・福利厚生</a></li>
       <li><a href="/recruit/people">人を知る</a></li>
       <li><a href="/recruit/jobposting">募集要項</a></li>
-      <li><a href="/recruit/entry">エントリーフォーム</a></li>
+      <li><a href="<?php echo ENTRY_URL; ?>">エントリーフォーム</a></li>
     </ul>
   </nav>
   <a href="/" class="corporateBtn d-flex">

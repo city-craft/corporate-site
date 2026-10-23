@@ -8,7 +8,7 @@
         </h2>
         <h3 class="jaTxt js-clip _02">挑戦と創造で、未来を拓く。</h3>
       </div>
-      <a href="/recruit/entry" class="link d-flex">
+      <a href="<?php echo ENTRY_URL; ?>" class="link d-flex">
         <figure class="img"><img src="/common/img/recruit/footerEntry.png" alt="パソコンのイラスト"></figure>
         <h2 class="enJaTtl"><span class="fontEn">ENTRY</span>エントリー</h2>
       </a>

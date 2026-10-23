@@ -244,7 +244,7 @@
               <figure class="img"><img src="/common/img/recruit/link01.png" alt="書類のイラスト"></figure>
               <h2 class="enJaTtl"><span class="fontEn">Job<br>Posting</span>募集要項</h2>
             </a>
-            <a href="/recruit/entry" class="link d-flex _entry">
+            <a href="<?php echo ENTRY_URL; ?>" class="link d-flex _entry">
               <figure class="img"><img src="/common/img/recruit/link02.png" alt="パソコンのイラスト"></figure>
               <h2 class="enJaTtl"><span class="fontEn">ENTRY</span>エントリー</h2>
             </a>

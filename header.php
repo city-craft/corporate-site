@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 
 <?php
+	require_once __DIR__ . '/config.php';
 	$uri = rtrim($_SERVER['REQUEST_URI'], '/');
   $company = "/company";
 	$message = "/company/message";
@@ -127,7 +128,7 @@
       <li><a href="/recruit/workstyle">働き方・福利厚生</a></li>
       <li><a href="/recruit/people">先輩社員の声</a></li>
       <li><a href="/recruit/jobposting">募集要項</a></li>
-      <li><a href="/recruit/entry">エントリーフォーム</a></li>
+      <li><a href="<?php echo ENTRY_URL; ?>">エントリーフォーム</a></li>
       <li class="enTtl"><a href="/policies"><span class="fontEn">Policies</span>各種ポリシー</a></li>
       <li><a href="/policies#privacy">個人情報保護方針</a></li>
       <li><a href="/policies#security">情報セキュリティ基本方針</a></li>

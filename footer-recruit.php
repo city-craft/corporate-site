@@ -10,7 +10,7 @@
           <li><a href="/recruit/workstyle">働き方・福利厚生</a></li>
           <li><a href="/recruit/people">人を知る</a></li>
           <li><a href="/recruit/jobposting">募集要項</a></li>
-          <li><a href="/recruit/entry">エントリー</a></li>
+          <li><a href="<?php echo ENTRY_URL; ?>">エントリー</a></li>
         </ul>
         <ul>
       </nav>
