@@ -19,17 +19,16 @@ include(__DIR__ . "/../header.php");
   <article>
     <section id="contactForm" class="contactForm bgGray02">
       <div class="container">
-        <p class="lead alnleft">お問い合わせフォームは現在停止しています。</p>
         <div class="formArea js-scroll fadeInUp">
-          <div class="formWrap">
+          <!-- <div class="formWrap">
             <p class="txtSet alnleft">現在、このサイト上でのお問い合わせ受付を停止しています。</p>
             <p class="txtSet alnleft">受付再開までお待ちください。</p>
             <div class="formBtn d-flex jc-center ai-center f-wrap">
               <div><a href="/" class="btnCont">トップへ戻る</a></div>
             </div>
-          </div>
-          <!--
-          <form action="conf.php" method="post">
+          </div> -->
+          
+          <form id="contactFormEl" action="<?php echo CONTACT_FORM_URL; ?>" method="post">
             <div class="formWrap">
               <dl class="formBox">
                 <dt class="req">お問い合わせ種別</dt>
@@ -70,7 +69,17 @@ include(__DIR__ . "/../header.php");
               </div>
             </div>
           </form>
-          -->
+
+          <div id="contactConfirm" hidden>
+            <div class="formWrap">
+              <p class="txtSet alnleft">以下の内容でよろしければ「送信する」を押してください。</p>
+              <dl id="contactConfirmList" class="formBox _confirm"></dl>
+              <div class="formBtn d-flex jc-center ai-center f-wrap">
+                <div class="_back"><input type="button" id="contactBackBtn" value="入力画面に戻る" class="btnCont"></div>
+                <div><input type="button" id="contactSendBtn" value="送信する" class="btnCont"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -78,6 +87,80 @@ include(__DIR__ . "/../header.php");
 
 </main>
 
+<script>
+(function () {
+  // フォームの name → Google フォームの entry ID と確認画面の見出し
+  var CONTACT_FIELDS = [
+    { key: 'type', entry: 'entry.411547451', label: 'お問い合わせ種別' },
+    { key: 'name', entry: 'entry.1811711702', label: 'お名前' },
+    { key: 'kana', entry: 'entry.2111668548', label: 'フリガナ' },
+    { key: 'company02', entry: 'entry.1932306942', label: '会社名' },
+    { key: 'tel', entry: 'entry.1277964386', label: '電話番号' },
+    { key: 'email', entry: 'entry.538882833', label: 'メールアドレス' },
+    { key: 'detail', entry: 'entry.1495472682', label: 'お問い合わせ内容' }
+  ];
+
+  var form = document.getElementById('contactFormEl');
+  var confirmView = document.getElementById('contactConfirm');
+  var confirmList = document.getElementById('contactConfirmList');
+  var backBtn = document.getElementById('contactBackBtn');
+  var sendBtn = document.getElementById('contactSendBtn');
+  var formArea = form.parentNode;
+
+  function switchView(showConfirm) {
+    form.hidden = showConfirm;
+    confirmView.hidden = !showConfirm;
+    formArea.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // 入力チェックを通ったら確認画面を表示する
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var data = new FormData(form);
+    confirmList.textContent = '';
+    CONTACT_FIELDS.forEach(function (field) {
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = field.label;
+      // 入力値は HTML として解釈させないよう textContent で表示する
+      dd.textContent = data.get(field.key) || '（未入力）';
+      dd.style.whiteSpace = 'pre-wrap';
+      confirmList.appendChild(dt);
+      confirmList.appendChild(dd);
+    });
+
+    switchView(true);
+  });
+
+  backBtn.addEventListener('click', function () {
+    switchView(false);
+  });
+
+  sendBtn.addEventListener('click', function () {
+    var body = new URLSearchParams();
+    var data = new FormData(form);
+    CONTACT_FIELDS.forEach(function (field) {
+      body.append(field.entry, data.get(field.key) || '');
+    });
+
+    sendBtn.disabled = true;
+    backBtn.disabled = true;
+
+    // Google フォームは CORS を返さないため no-cors で送る（レスポンスは読めない）
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        // BASE_PATH 付きの配信でも動くよう、現在のパスから完了ページを求める
+        location.href = location.pathname.replace(/\/contact(\/(index\.(html|php))?)?$/, '/contact/thanks/');
+      })
+      .catch(function () {
+        sendBtn.disabled = false;
+        backBtn.disabled = false;
+        alert('送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
+      });
+  });
+})();
+</script>
 
 
 <?php

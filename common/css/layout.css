@@ -1187,6 +1187,10 @@
   content: "必須";
   background: var(--color-main);
 }
+/* 確認画面では必須・任意のラベルを出さない */
+.formBox._confirm dt::before {
+  display: none;
+}
 .formBox dt {
   align-content: center;
   font-weight: 500;
