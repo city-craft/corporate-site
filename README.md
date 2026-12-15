@@ -1,4 +1,4 @@
-# 企業ホームページ
+# corporate site
 
 PHP のインクルード（`header.php` / `footer.php` など）で構成されたコーポレートサイトです。
 `scripts/build.php` で各 `index.php` をレンダリングし、静的 HTML として `dist/` に出力します。
